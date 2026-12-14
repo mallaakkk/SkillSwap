@@ -14,7 +14,7 @@ CSE362c / CSE5531, Fall 2026. Team: Malak Emad (231505), Ahmed Elsayed (237801).
 
 ## Requirements
 
-- Node.js 18 or newer (we developed and tested on Node 22). Check with `node -v`.
+- Node.js 22 or newer, because `better-sqlite3` 13 does not support older versions. We developed and tested on Node 22. Check with `node -v`.
 - npm (comes with Node).
 
 No database server is needed. SQLite creates its file on first run.
@@ -51,7 +51,14 @@ Other commands:
 
 Environment variables (both optional): `PORT` (default `3000`) and `DB_FILE` (default `data/skillswap.db`). Set `NODE_ENV=production` when serving over HTTPS so the session cookie gets the `Secure` flag.
 
-If `npm install` fails on `better-sqlite3`, your Node version probably has no prebuilt binary for it. Switch to an LTS version (20 or 22) and run `npm install` again.
+If `npm install` fails on `better-sqlite3`, your Node version is probably older than 22 or has no prebuilt binary for it. Switch to Node 22 and run `npm install` again.
+
+### Windows notes
+
+- If PowerShell says "running scripts is disabled on this system", use `npm.cmd` instead of `npm` (for example `npm.cmd install`). To allow `npm` itself, run this once and open a new terminal: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+- Install Node 22 LTS, not the Current release. The main download button on nodejs.org may offer a newer major version, so choose v22 from the version list. Keep the default folder, `C:\Program Files\nodejs\`.
+- Put the project in a normal folder inside your user folder, such as `C:\Users\<you>\SkillSwap`. In the root of a drive (`D:\`), `npm install` can fail with `EPERM` when it tries to create `node_modules`.
+- If you still get `EPERM`, open Windows Security > Virus & threat protection > Ransomware protection and check "Controlled folder access". It can block Node from writing to protected folders such as Documents and Desktop. Move the project out of those folders or allow `node.exe` there.
 
 ## Project structure
 
@@ -65,7 +72,7 @@ src/
   routes/auth.js        register, login, logout, current user, edit profile
   routes/listings.js    J1 browse/search, J2 create, edit, delete
   routes/requests.js    send a request, received/sent lists, J3 status changes
-public/                 HTML pages, styles.css and one script per page
+public/                 HTML pages (including privacy and terms), favicon.svg, styles.css and the page scripts
 scripts/seed.js         demo data
 scripts/evidence.js     generates the API evidence transcript
 test/api.test.js        automated tests
