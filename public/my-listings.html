@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My listings · SkillSwap</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/my-listings.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1>My listings</h1><p class="muted m0">Skills you're offering to teach.</p></div></div>
+  <div class="two-col">
+    <section class="card">
+      <h2 id="form-title">Publish a new skill</h2>
+      <div id="form-alert"></div>
+      <form id="listing-form" novalidate>
+        <input type="hidden" name="id">
+        <div class="field"><label for="title">Skill title <span class="req">*</span></label>
+          <input id="title" name="title" minlength="3" maxlength="80" required placeholder="e.g. Python for beginners">
+          <div class="hint"><span>3–80 characters</span><span data-counter></span></div></div>
+        <div class="field"><label for="category-select">Category <span class="req">*</span></label>
+          <select id="category-select" name="category" required><option value="">Choose a category…</option></select></div>
+        <div class="field"><label for="description">Description <span class="req">*</span></label>
+          <textarea id="description" name="description" minlength="10" maxlength="1000" required placeholder="What will you teach? What should the learner bring?"></textarea>
+          <div class="hint"><span>10–1000 characters</span><span data-counter></span></div></div>
+        <div class="field"><label for="availability">Availability <span class="muted">(optional)</span></label>
+          <input id="availability" name="availability" maxlength="200" placeholder="e.g. Weekdays after 4pm"></div>
+        <div class="field"><label for="contact">Contact details <span class="muted">(optional)</span></label>
+          <input id="contact" name="contact" maxlength="200" placeholder="e.g. Discord handle"></div>
+        <div class="btn-row">
+          <button id="submit-btn" class="btn btn-primary" type="submit">Publish listing</button>
+          <button id="cancel-edit" class="btn btn-ghost hidden" type="button">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+    <section>
+      <div id="list-alert"></div>
+      <div id="my-list" class="row-list"><p class="muted">Loading…</p></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

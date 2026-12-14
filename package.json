@@ -1,0 +1,35 @@
+{
+  "name": "skillswap",
+  "version": "1.0.0",
+  "description": "SkillSwap – student peer-to-peer skills exchange (CSE362c)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/api.test.js",
+    "evidence": "node scripts/evidence.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mallaakkk/SkillSwap.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/mallaakkk/SkillSwap/issues"
+  },
+  "homepage": "https://github.com/mallaakkk/SkillSwap#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

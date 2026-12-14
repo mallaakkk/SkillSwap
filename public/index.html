@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse skills · SkillSwap</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/browse.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>Learn from the students around you.</h1>
+    <p>Find classmates who can teach the skill you need, or share what you know. Browse listings, then send a request to learn.</p>
+    <form id="search-form" class="search-bar" role="search">
+      <input id="q" name="q" type="search" placeholder="Search a skill, e.g. Python, guitar, French…" maxlength="80" aria-label="Search skills">
+      <select id="category" name="category" aria-label="Category"><option value="">All categories</option></select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </section>
+
+  <div id="chips" class="chips" aria-label="Quick category filter"></div>
+
+  <div class="results-bar">
+    <h2 id="results-title">All skills</h2>
+    <div><span id="results-count" class="muted"></span> <button id="clear" class="btn btn-ghost btn-sm hidden" type="button">Clear filters</button></div>
+  </div>
+  <div id="results" class="grid" aria-live="polite"></div>
+</main>
+</body>
+</html>
