@@ -83,7 +83,7 @@ function requestPanel(listing, user, existing) {
       requestPanel(listing, user, existing)));
   } catch (err) {
     content.replaceChildren(el('div', { class: 'empty card' },
-      el('div', { class: 'icon' }, '🧭'), el('h3', {}, err.status === 404 ? 'Listing not found' : 'Could not load listing'),
+      el('h3', {}, err.status === 404 ? 'Listing not found' : 'Could not load listing'),
       el('p', {}, err.status === 404 ? 'It may have been removed or deactivated.' : err.message),
       el('a', { class: 'btn btn-primary', href: '/' }, 'Browse skills')));
   }

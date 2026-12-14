@@ -147,7 +147,8 @@ async function renderHeader() {
       el('div', { class: 'nav-links' }, links),
       el('div', { class: 'nav-user' }, userBox)));
   document.body.prepend(header);
-  document.body.append(el('footer', { class: 'site-footer' }, 'SkillSwap · Student peer-to-peer skills exchange · CSE362c'));
+  document.body.append(el('footer', { class: 'site-footer' }, 'SkillSwap · Student peer-to-peer skills exchange · CSE362c · ',
+    el('a', { href: '/privacy' }, 'Privacy'), ' · ', el('a', { href: '/terms' }, 'Terms')));
 }
 
 renderHeader();

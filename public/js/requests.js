@@ -15,7 +15,7 @@ function contactLine(r) {
   const email = r.role === 'owner' ? r.requester_email : r.owner_email;
   if (!email) return null;
   return el('div', { class: 'contact-box' }, 'Contact: ', el('a', { href: `mailto:${email}` }, email),
-    ' — arrange the session details directly.');
+    '. Arrange the session details directly.');
 }
 
 function item(r) {
@@ -60,7 +60,7 @@ async function load() {
   try {
     const { requests } = await api(`/api/requests/${activeTab}`);
     list.replaceChildren(...(requests.length ? requests.map(item) : [
-      el('div', { class: 'empty card' }, el('div', { class: 'icon' }, activeTab === 'received' ? '📥' : '📤'),
+      el('div', { class: 'empty card' },
         el('h3', {}, activeTab === 'received' ? 'No requests received yet' : "You haven't requested any skills yet"),
         activeTab === 'sent' && el('a', { class: 'btn btn-primary', href: '/' }, 'Browse skills'))
     ]));

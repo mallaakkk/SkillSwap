@@ -89,7 +89,7 @@ async function loadList(highlightId) {
     const { listings } = await api('/api/listings/mine');
     list.replaceChildren(...(listings.length
       ? listings.map((l) => row(l, l.id === highlightId))
-      : [el('div', { class: 'empty card' }, el('div', { class: 'icon' }, '✏️'), el('h3', {}, 'No listings yet'),
+      : [el('div', { class: 'empty card' }, el('h3', {}, 'No listings yet'),
           el('p', {}, 'Use the form to publish your first skill.'))]));
   } catch (err) {
     showAlert(listAlert, err.message);

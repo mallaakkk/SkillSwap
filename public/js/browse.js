@@ -23,7 +23,6 @@ function listingCard(l) {
 function emptyState(filters) {
   const what = [filters.q && `“${filters.q}”`, filters.category].filter(Boolean).join(' in ');
   return el('div', { class: 'empty card' },
-    el('div', { class: 'icon' }, '🔍'),
     el('h3', {}, what ? `No skills match ${what}` : 'No skills listed yet'),
     el('p', {}, what ? 'Try a different word or another category.' : 'Be the first to share something you can teach.'),
     el('a', { class: 'btn btn-primary', href: '/my-listings' }, 'Offer a skill'));

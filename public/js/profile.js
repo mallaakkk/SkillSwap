@@ -51,6 +51,6 @@ function editForm(user) {
       isMe ? el('div', { class: 'two-col' }, editForm(me), el('section', {}, el('h2', {}, 'Your active listings'), listingGrid(listings)))
            : el('section', {}, el('h2', {}, 'Skills offered'), listingGrid(listings)));
   } catch (err) {
-    content.replaceChildren(el('div', { class: 'empty card' }, el('div', { class: 'icon' }, '👤'), el('h3', {}, 'Profile not found')));
+    content.replaceChildren(el('div', { class: 'empty card' }, el('h3', {}, 'Profile not found')));
   }
 })();
