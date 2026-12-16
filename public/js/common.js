@@ -47,6 +47,42 @@ function initials(name) {
   return (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
 }
 
+/** 'Sports & Fitness' -> 'cat-sports'. Sets the paper colour (see styles.css). */
+function catClass(category) {
+  return 'cat-' + category.toLowerCase().split(' ')[0];
+}
+
+/** Round initials badge. The colour is picked from the name, so it stays the same everywhere. */
+const AVATAR_PAPERS = ['programming', 'design', 'mathematics', 'science', 'languages', 'music', 'business', 'sports'];
+function avatar(name) {
+  const sum = [...(name || '')].reduce((n, c) => n + c.charCodeAt(0), 0);
+  return el('span', { class: 'avatar cat-' + AVATAR_PAPERS[sum % AVATAR_PAPERS.length], 'aria-hidden': 'true' }, initials(name));
+}
+
+/** The strip of tear-off tabs under a flyer. */
+function tearStrip(count = 7, text = null) {
+  return el('div', { class: 'tear' + (text ? ' tear-lg' : ''), 'aria-hidden': 'true' },
+    Array.from({ length: count }, () => el('span', {}, text)));
+}
+
+/** A listing as a flyer card. Used by the browse, listing and profile pages. */
+function flyer(l) {
+  return el('a', { class: 'flyer ' + catClass(l.category), href: `/listing?id=${l.id}` },
+    el('div', { class: 'flyer-body' },
+      el('span', { class: 'flyer-cat' }, l.category),
+      el('h3', {}, l.title),
+      el('p', {}, l.description),
+      el('div', { class: 'flyer-meta' },
+        l.owner_name && el('span', {}, l.owner_name),
+        el('span', {}, formatDate(l.created_at)))),
+    tearStrip());
+}
+
+/** Small paper swatch that starts each row on My listings and Requests. */
+function miniFlyer(category) {
+  return el('div', { class: 'mini ' + catClass(category), 'aria-hidden': 'true' }, tearStrip(4));
+}
+
 function formatDate(sqlDate) {
   // SQLite datetime('now') is UTC without a "Z"
   const d = new Date(sqlDate.replace(' ', 'T') + 'Z');
@@ -134,7 +170,7 @@ async function renderHeader() {
     } catch { /* header badge is optional */ }
     links.push(link('/my-listings', 'My listings'), link('/requests', 'Requests', pending));
     userBox.push(
-      el('a', { href: '/profile', class: 'who' }, el('span', { class: 'avatar' }, initials(user.name)), user.name.split(' ')[0]),
+      el('a', { href: '/profile', class: 'who' }, avatar(user.name), user.name.split(' ')[0]),
       el('a', { href: '#', onclick: async (e) => { e.preventDefault(); await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; } }, 'Sign out')
     );
   } else {
@@ -143,12 +179,13 @@ async function renderHeader() {
 
   const header = el('header', { class: 'site-header' },
     el('nav', { class: 'nav' },
-      el('a', { href: '/', class: 'brand' }, el('span', { class: 'brand-mark' }, '⇄'), 'SkillSwap'),
+      el('a', { href: '/', class: 'brand' }, el('img', { class: 'brand-mark', src: '/logo.svg', alt: '', width: '42', height: '42' }), 'SkillSwap'),
       el('div', { class: 'nav-links' }, links),
       el('div', { class: 'nav-user' }, userBox)));
   document.body.prepend(header);
-  document.body.append(el('footer', { class: 'site-footer' }, 'SkillSwap · Student peer-to-peer skills exchange · CSE362c · ',
-    el('a', { href: '/privacy' }, 'Privacy'), ' · ', el('a', { href: '/terms' }, 'Terms')));
+  document.body.append(el('footer', { class: 'site-footer' }, el('div', {},
+    el('img', { src: '/logo.svg', alt: '', width: '30', height: '30' }),
+    'SkillSwap, a student peer-to-peer skills exchange.')));
 }
 
 renderHeader();

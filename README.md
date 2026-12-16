@@ -25,13 +25,13 @@ No database server is needed. SQLite creates its file on first run.
 git clone https://github.com/mallaakkk/SkillSwap.git
 cd SkillSwap
 npm install
-npm run seed       # optional: adds 4 demo students, 9 listings and 3 requests
+npm run seed       # optional: adds 20 demo students, 48 listings and 36 requests
 npm start
 ```
 
 Open http://localhost:3000.
 
-Demo accounts created by `npm run seed` (all use the password `Password123`):
+`npm run seed` creates 20 demo accounts, all with the password `Password123`. It prints the full list. These are the ones we use most:
 
 | Email | Name |
 |---|---|
@@ -72,8 +72,9 @@ src/
   routes/auth.js        register, login, logout, current user, edit profile
   routes/listings.js    J1 browse/search, J2 create, edit, delete
   routes/requests.js    send a request, received/sent lists, J3 status changes
-public/                 HTML pages (including privacy and terms), favicon.svg, styles.css and the page scripts
-scripts/seed.js         demo data
+public/                 HTML pages, logo.svg, favicon.svg, styles.css and the page scripts
+scripts/seed.js         fills the database with the demo data
+scripts/demo-data.js    the fictional demo students, listings and requests
 scripts/evidence.js     generates the API evidence transcript
 test/api.test.js        automated tests
 docs/TESTING.md         test plan and evidence index

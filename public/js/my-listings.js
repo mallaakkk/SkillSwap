@@ -74,13 +74,14 @@ function row(l, highlight) {
   }, 'Delete');
 
   const item = el('div', { class: 'card row-item', id: `listing-${l.id}` },
+    miniFlyer(l.category),
     el('div', {},
       el('h3', {}, el('a', { href: `/listing?id=${l.id}` }, l.title), ' ', statusBadge(l.status)),
       el('div', { class: 'sub' }, `${l.category} · posted ${formatDate(l.created_at)}`,
         l.pending_requests ? [' · ', el('a', { href: '/requests' }, `${l.pending_requests} pending request${l.pending_requests > 1 ? 's' : ''}`)] : '')),
     el('div', { class: 'btn-row' },
       el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: () => startEdit(l) }, 'Edit'), toggle, del));
-  if (highlight) item.classList.add('listing-card'); // accent border on the new one
+  if (highlight) item.classList.add('is-new');
   return item;
 }
 

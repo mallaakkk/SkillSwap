@@ -9,15 +9,13 @@ const results = document.getElementById('results');
 const title = document.getElementById('results-title');
 const count = document.getElementById('results-count');
 const clearBtn = document.getElementById('clear');
+const pinned = document.getElementById('pinned');
 
-function listingCard(l) {
-  return el('a', { class: 'card listing-card', href: `/listing?id=${l.id}` },
-    el('span', { class: 'pill' }, l.category),
-    el('h3', {}, l.title),
-    el('p', {}, l.description),
-    el('div', { class: 'listing-meta' },
-      el('span', {}, el('span', { class: 'avatar' }, initials(l.owner_name)), l.owner_name),
-      el('span', {}, formatDate(l.created_at))));
+/** Pins the newest listing from three different categories to the board. */
+function renderPinned(listings) {
+  const seen = new Set();
+  const picks = listings.filter((l) => !seen.has(l.category) && seen.add(l.category)).slice(0, 3);
+  pinned.replaceChildren(...picks.map(flyer));
 }
 
 function emptyState(filters) {
@@ -30,7 +28,8 @@ function emptyState(filters) {
 
 function renderChips(categories, active) {
   const make = (value, label) => el('button', {
-    type: 'button', class: 'chip' + (value === active ? ' active' : ''),
+    type: 'button', class: 'chip' + (value ? ' ' + catClass(value) : '') + (value === active ? ' active' : ''),
+    'aria-pressed': String(value === active),
     onclick: () => { catSelect.value = value; search(); }
   }, label);
   chips.replaceChildren(make('', 'All'), ...categories.map((c) => make(c, c)));
@@ -46,6 +45,7 @@ async function load() {
   catSelect.value = category;
   renderChips(categories, category);
   clearBtn.classList.toggle('hidden', !q && !category);
+  document.body.classList.toggle('searching', Boolean(q || category));
 
   results.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
   try {
@@ -53,8 +53,9 @@ async function load() {
     const data = await api('/api/listings?' + new URLSearchParams({ q, category }));
     title.textContent = q || category ? 'Search results' : 'All skills';
     count.textContent = `${data.count} listing${data.count === 1 ? '' : 's'}`;
+    if (!q && !category) renderPinned(data.listings);
     results.classList.toggle('grid', data.count > 0);
-    results.replaceChildren(...(data.count ? data.listings.map(listingCard) : [emptyState(data.filters)]));
+    results.replaceChildren(...(data.count ? data.listings.map(flyer) : [emptyState(data.filters)]));
   } catch (err) {
     results.replaceChildren(el('div', { class: 'alert alert-error' }, err.message));
   }

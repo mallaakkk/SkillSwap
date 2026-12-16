@@ -29,6 +29,7 @@ function item(r) {
     : ['To ', el('a', { href: `/profile?id=${r.owner_id}` }, r.owner_name)];
 
   return el('div', { class: 'card row-item', id: `request-${r.id}` },
+    miniFlyer(r.listing_category),
     el('div', {},
       el('h3', {}, el('a', { href: `/listing?id=${r.listing_id}` }, r.listing_title), ' ', statusBadge(r.status)),
       el('div', { class: 'sub' }, ...who, ` · ${r.listing_category} · ${formatDate(r.created_at)}`),

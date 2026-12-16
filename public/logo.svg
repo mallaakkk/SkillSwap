@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- One arrow, used twice. Turned 180 degrees it becomes the other half of the S. -->
+  <defs>
+    <g id="a">
+      <path d="M42 14H24a9 9 0 0 0 0 18h8.2" fill="none" stroke="currentColor" stroke-width="10"/>
+      <path d="M41 4.5 56 14 41 23.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <use href="#a" color="#ff9cc2"/>
+  <use href="#a" color="#ffe45c" transform="rotate(180 32 32)"/>
+</svg>

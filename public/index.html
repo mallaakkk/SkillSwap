@@ -10,17 +10,23 @@
   <script src="/js/browse.js" defer></script>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <h1>Learn from the students around you.</h1>
-    <p>Find classmates who can teach the skill you need, or share what you know. Browse listings, then send a request to learn.</p>
+<main class="full">
+  <section class="hero board">
+    <div class="hero-inner">
+    <div>
+    <h1>Somebody on campus can teach you that.</h1>
+    <p>Students post what they can teach. Pick a flyer, send a request, and sort out a time between you.</p>
     <form id="search-form" class="search-bar" role="search">
-      <input id="q" name="q" type="search" placeholder="Search a skill, e.g. Python, guitar, French…" maxlength="80" aria-label="Search skills">
+      <input id="q" name="q" type="search" placeholder="Python, guitar, French…" maxlength="80" aria-label="Search skills">
       <select id="category" name="category" aria-label="Category"><option value="">All categories</option></select>
       <button class="btn btn-primary" type="submit">Search</button>
     </form>
+    </div>
+    <div id="pinned" class="pinned"></div>
+    </div>
   </section>
 
+  <div class="wrap">
   <div id="chips" class="chips" aria-label="Quick category filter"></div>
 
   <div class="results-bar">
@@ -28,6 +34,7 @@
     <div><span id="results-count" class="muted"></span> <button id="clear" class="btn btn-ghost btn-sm hidden" type="button">Clear filters</button></div>
   </div>
   <div id="results" class="grid" aria-live="polite"></div>
+  </div>
 </main>
 </body>
 </html>

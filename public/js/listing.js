@@ -41,6 +41,7 @@ function requestPanel(listing, user, existing) {
     try {
       const { request } = await api(`/api/listings/${listing.id}/requests`, { method: 'POST', body: { message: textarea.value } });
       toast('Request sent!');
+      document.querySelector('.tear-lg span:nth-child(5)')?.classList.add('torn', 'tearing');
       panel.replaceWith(requestPanel(listing, user, request));
     } catch (err) {
       showFieldErrors(form, err.data.fields);
@@ -52,6 +53,18 @@ function requestPanel(listing, user, existing) {
   panel.append(el('h3', {}, 'Want to learn this?'), alertBox, form);
   setTimeout(() => attachCounter(textarea));
   return panel;
+}
+
+/** Up to four other listings in the same category. Optional, so errors are ignored. */
+async function loadMore(listing) {
+  try {
+    const { listings } = await api('/api/listings?' + new URLSearchParams({ category: listing.category }));
+    const others = listings.filter((l) => l.id !== listing.id).slice(0, 4);
+    if (others.length) {
+      content.append(el('section', { class: 'more' },
+        el('h2', {}, `More in ${listing.category}`), el('div', { class: 'grid' }, others.map(flyer))));
+    }
+  } catch { /* the listing itself is already shown */ }
 }
 
 (async () => {
@@ -74,13 +87,17 @@ function requestPanel(listing, user, existing) {
       el('dt', {}, 'Posted'), el('dd', {}, formatDate(listing.created_at)));
 
     content.replaceChildren(el('div', { class: 'detail' },
-      el('article', { class: 'card' },
-        el('span', { class: 'pill' }, listing.category),
-        listing.status !== 'active' && [' ', statusBadge(listing.status)],
-        el('h1', { class: 'mt' }, listing.title),
-        el('p', { class: 'detail-body' }, listing.description),
-        facts),
+      el('article', { class: 'flyer ' + catClass(listing.category) },
+        el('div', { class: 'flyer-body' },
+          listing.status !== 'active' && el('div', {}, statusBadge(listing.status)),
+          el('h1', {}, listing.title),
+          el('p', { class: 'detail-body' }, listing.description),
+          facts),
+        tearStrip(9, listing.owner_name.split(' ')[0])),
       requestPanel(listing, user, existing)));
+    // A tab is already gone if this student has an open request.
+    if (existing) content.querySelector('.tear-lg span:nth-child(5)').classList.add('torn');
+    loadMore(listing);
   } catch (err) {
     content.replaceChildren(el('div', { class: 'empty card' },
       el('h3', {}, err.status === 404 ? 'Listing not found' : 'Could not load listing'),

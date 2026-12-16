@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#e8613c"/>
-  <path d="M8 12h15M18.5 7.5 23 12l-4.5 4.5M24 20H9M13.5 15.5 9 20l4.5 4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <g id="a">
+      <path d="M42 14H24a9 9 0 0 0 0 18h8.2" fill="none" stroke="currentColor" stroke-width="10"/>
+      <path d="M41 4.5 56 14 41 23.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0e4435"/>
+  <g transform="translate(6.4 6.4) scale(.8)">
+    <use href="#a" color="#ff9cc2"/>
+    <use href="#a" color="#ffe45c" transform="rotate(180 32 32)"/>
+  </g>
 </svg>

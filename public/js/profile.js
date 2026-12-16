@@ -5,9 +5,7 @@ const content = document.getElementById('content');
 
 function listingGrid(listings) {
   if (!listings.length) return el('p', { class: 'muted' }, 'No active listings.');
-  return el('div', { class: 'grid' }, listings.map((l) =>
-    el('a', { class: 'card listing-card', href: `/listing?id=${l.id}` },
-      el('span', { class: 'pill' }, l.category), el('h3', {}, l.title), el('p', {}, l.description))));
+  return el('div', { class: 'grid' }, listings.map(flyer));
 }
 
 function editForm(user) {
@@ -44,9 +42,9 @@ function editForm(user) {
     const isMe = me && me.id === user.id;
     document.title = user.name + ' · SkillSwap';
     const header = el('div', { class: 'page-head' },
-      el('div', {}, el('h1', {}, el('span', { class: 'avatar' }, initials(user.name)), user.name),
+      el('div', { class: 'person' }, avatar(user.name), el('div', {}, el('h1', {}, user.name),
         el('p', { class: 'muted m0' }, user.bio || 'No bio yet.'),
-        el('p', { class: 'muted m0' }, 'Member since ' + formatDate(user.created_at))));
+        el('p', { class: 'muted m0' }, 'Member since ' + formatDate(user.created_at)))));
     content.replaceChildren(header,
       isMe ? el('div', { class: 'two-col' }, editForm(me), el('section', {}, el('h2', {}, 'Your active listings'), listingGrid(listings)))
            : el('section', {}, el('h2', {}, 'Skills offered'), listingGrid(listings)));

@@ -78,9 +78,9 @@ These are the steps we use when demonstrating in the browser with DevTools open 
      .then(r => r.json()).then(console.log)
    ```
    The response is 400 with errors for `title` and `description`.
-5. J3: sign in as `malak@student.test` and request Ahmed's listing. Sign in as `sara@student.test` and run in the console (replace `4` with the request id from the Network tab):
+5. J3: sign in as `malak@student.test` and request the listing Ahmed just published. Sign in as `sara@student.test` and run in the console (replace `37` with the request id from the Network tab):
    ```js
-   fetch('/api/requests/4', { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+   fetch('/api/requests/37', { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
      body: JSON.stringify({ status: 'accepted' }) }).then(r => console.log(r.status))
    ```
    It prints `403`. Sign in as Ahmed, open Requests and click Accept, then Mark completed. Check the `requests` table after each step, and sign in as Malak to show the status on her Sent tab.
