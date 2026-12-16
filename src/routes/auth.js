@@ -52,12 +52,12 @@ module.exports = function authRoutes(db, sessions, { secureCookies }) {
     res.status(204).end();
   });
 
-  // GET /api/auth/me — who is signed in (null if nobody)
+  // GET /api/auth/me: who is signed in (null if nobody)
   router.get('/me', (req, res) => {
     res.json({ user: req.user });
   });
 
-  // PATCH /api/auth/me — update own profile (name, bio)
+  // PATCH /api/auth/me: update own profile (name, bio)
   router.patch('/me', requireAuth, (req, res) => {
     const specs = {};
     if (req.body && 'name' in req.body) specs.name = { required: true, label: 'Name' };

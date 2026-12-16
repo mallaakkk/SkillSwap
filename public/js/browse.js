@@ -1,4 +1,4 @@
-/* J1 — Browse / discover. Search + category filter, kept in the URL (?q=&category=). */
+/* J1: Browse / discover. Search + category filter, kept in the URL (?q=&category=). */
 'use strict';
 
 const form = document.getElementById('search-form');

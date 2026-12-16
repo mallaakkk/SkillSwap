@@ -1,7 +1,7 @@
 'use strict';
 
-// Single source of truth for allowed categories and field limits.
-// The front end fetches categories from GET /api/categories so both sides agree.
+// Allowed categories and field length limits for the whole API.
+// The front end fetches categories from GET /api/categories so both sides use the same list.
 const CATEGORIES = [
   'Programming', 'Design', 'Mathematics', 'Science', 'Languages',
   'Music', 'Business', 'Writing', 'Sports & Fitness', 'Other'
@@ -25,7 +25,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Validates one string field. Returns { value, error }.
- * - Non-strings are rejected (blocks objects/arrays sneaking in through JSON).
+ * - Non-strings are rejected (a JSON body can also contain numbers, arrays and objects).
  * - Whitespace is trimmed BEFORE the length check, so "   " counts as blank.
  */
 function checkString(body, field, { required = false, label = field } = {}) {

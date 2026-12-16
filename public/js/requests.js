@@ -1,4 +1,4 @@
-/* J3 — Review / update requests. Owners accept/reject, then mark completed. */
+/* J3: Review / update requests. Owners accept/reject, then mark completed. */
 'use strict';
 
 const list = document.getElementById('req-list');
@@ -41,7 +41,7 @@ function item(r) {
 async function update(r, status, btn) {
   btn.disabled = true;
   try {
-    // PATCH /api/requests/:id — server checks that the signed-in user owns the listing.
+    // PATCH /api/requests/:id: server checks that the signed-in user owns the listing.
     await api(`/api/requests/${r.id}`, { method: 'PATCH', body: { status } });
     toast(`Request ${status}.`);
     load();

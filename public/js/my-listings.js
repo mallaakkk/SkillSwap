@@ -1,4 +1,4 @@
-/* J2 — Create / edit / delete the signed-in student's own listings. */
+/* J2: Create / edit / delete the signed-in student's own listings. */
 'use strict';
 
 const form = document.getElementById('listing-form');
@@ -12,8 +12,8 @@ const listAlert = document.getElementById('list-alert');
 let editingId = null;
 
 /**
- * Browser-side checks give instant feedback, but they are only a convenience:
- * the server repeats every check and is the real gatekeeper.
+ * Browser-side checks give instant feedback.
+ * The server repeats every check.
  */
 function clientValidate(data) {
   const errors = {};

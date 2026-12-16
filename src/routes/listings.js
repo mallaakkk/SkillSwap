@@ -67,12 +67,12 @@ module.exports = function listingRoutes(db) {
     res.json({ count: rows.length, filters: { q: data.q || '', category: data.category || '' }, listings: rows });
   });
 
-  // GET /api/listings/mine — the signed-in student's own listings (active + inactive)
+  // GET /api/listings/mine: the signed-in student's own listings (active + inactive)
   router.get('/listings/mine', requireAuth, (req, res) => {
     res.json({ listings: myListings.all(req.user.id) });
   });
 
-  // GET /api/listings/:id — inactive listings are visible only to their owner
+  // GET /api/listings/:id: inactive listings are visible only to their owner
   router.get('/listings/:id', (req, res) => {
     const id = parseId(req.params.id);
     const listing = id && getListing.get(id);
@@ -92,7 +92,7 @@ module.exports = function listingRoutes(db) {
     res.status(201).location(`/api/listings/${lastInsertRowid}`).json({ listing: getListing.get(lastInsertRowid) });
   });
 
-  // PUT /api/listings/:id — owner edits fields and/or toggles active/inactive
+  // PUT /api/listings/:id: owner edits fields and/or toggles active/inactive
   router.put('/listings/:id', requireAuth, (req, res) => {
     const id = parseId(req.params.id);
     const listing = id && getListing.get(id);
@@ -108,7 +108,7 @@ module.exports = function listingRoutes(db) {
     res.json({ listing: getListing.get(id) });
   });
 
-  // DELETE /api/listings/:id — owner only; its requests are removed by ON DELETE CASCADE
+  // DELETE /api/listings/:id: owner only; its requests are removed by ON DELETE CASCADE
   router.delete('/listings/:id', requireAuth, (req, res) => {
     const id = parseId(req.params.id);
     const listing = id && getListing.get(id);

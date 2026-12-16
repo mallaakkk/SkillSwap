@@ -54,7 +54,7 @@ module.exports = function requestRoutes(db) {
   const updateStatus = db.prepare(`
     UPDATE requests SET status = ?, updated_at = datetime('now') WHERE id = ? AND status = ?`);
 
-  // POST /api/listings/:id/requests — ask to learn a skill
+  // POST /api/listings/:id/requests: ask to learn a skill
   router.post('/listings/:id/requests', requireAuth, (req, res) => {
     const listingId = parseId(req.params.id);
     const listing = listingId && getListing.get(listingId);
@@ -72,17 +72,17 @@ module.exports = function requestRoutes(db) {
     res.status(201).json({ request: present(getRequest.get(lastInsertRowid), req.user.id) });
   });
 
-  // GET /api/requests/received — requests on listings I own
+  // GET /api/requests/received: requests on listings I own
   router.get('/requests/received', requireAuth, (req, res) => {
     res.json({ requests: received.all(req.user.id).map((r) => present(r, req.user.id)) });
   });
 
-  // GET /api/requests/sent — requests I made
+  // GET /api/requests/sent: requests I made
   router.get('/requests/sent', requireAuth, (req, res) => {
     res.json({ requests: sent.all(req.user.id).map((r) => present(r, req.user.id)) });
   });
 
-  // GET /api/requests/:id — participants only
+  // GET /api/requests/:id: participants only
   router.get('/requests/:id', requireAuth, (req, res) => {
     const id = parseId(req.params.id);
     const row = id && getRequest.get(id);

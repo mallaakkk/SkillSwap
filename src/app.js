@@ -55,7 +55,7 @@ function createApp({ db = openDatabase(), secureCookies = process.env.NODE_ENV =
   app.use((_req, res) => res.status(404).sendFile(path.join(publicDir, '404.html')));
 
   // Central error handler: malformed JSON -> 400, everything else -> 500 without leaking internals.
-  // eslint-disable-next-line no-unused-vars
+  // Express only treats a function as an error handler if it has all four parameters.
   app.use((err, _req, res, _next) => {
     if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Request body is not valid JSON.' });
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request body is too large.' });

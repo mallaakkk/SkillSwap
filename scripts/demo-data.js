@@ -2,7 +2,7 @@
 /**
  * Fictional demo content for scripts/seed.js.
  * Students are referred to by the part of their email before "@student.test".
- * "daysAgo" spreads the dates out so the site doesn't look like it was filled in one go.
+ * "daysAgo" spreads the dates out over about three months.
  */
 
 // [key, name, bio, joined daysAgo]

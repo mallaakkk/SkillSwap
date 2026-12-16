@@ -72,7 +72,7 @@ describe('Authentication', () => {
   });
 });
 
-describe('J2 — Create a skill listing', () => {
+describe('J2: Create a skill listing', () => {
   test('valid POST creates an active listing owned by the signed-in user', async () => {
     const res = await ahmed.post('/api/listings').send({
       title: '  SQL queries and joins  ',
@@ -132,7 +132,7 @@ describe('J2 — Create a skill listing', () => {
   });
 });
 
-describe('J1 — Browse and search listings', () => {
+describe('J1: Browse and search listings', () => {
   before(async () => {
     await malak.post('/api/listings').send({ title: 'Intro to HTML & CSS', category: 'Programming', description: 'Your first responsive page.' });
     await malak.post('/api/listings').send({ title: 'Figma basics', category: 'Design', description: 'Frames, auto-layout and components.' });
@@ -188,7 +188,7 @@ describe('J1 — Browse and search listings', () => {
   });
 });
 
-describe('J3 — Review and update requests', () => {
+describe('J3: Review and update requests', () => {
   let requestId;
 
   test('a student can request another student\'s listing', async () => {

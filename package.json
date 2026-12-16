@@ -1,7 +1,7 @@
 {
   "name": "skillswap",
   "version": "1.0.0",
-  "description": "SkillSwap – student peer-to-peer skills exchange (CSE362c)",
+  "description": "SkillSwap: student peer-to-peer skills exchange (CSE362c / CSE5531)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,7 @@
     "type": "git",
     "url": "git+https://github.com/mallaakkk/SkillSwap.git"
   },
-  "author": "",
+  "author": "Malak Emad, Ahmed Elsayed",
   "license": "UNLICENSED",
   "bugs": {
     "url": "https://github.com/mallaakkk/SkillSwap/issues"
