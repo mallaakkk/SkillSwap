@@ -139,3 +139,7 @@ All request and response bodies are JSON. Errors look like `{"error": "...", "fi
 ## Testing
 
 `npm test` runs 40 automated tests. [docs/TESTING.md](docs/TESTING.md) lists them and links the evidence for each journey: the test output, the API transcript and the screenshots.
+
+## Project report
+
+The final report is in [docs/report/SkillSwap_Project_Report.pdf](docs/report/SkillSwap_Project_Report.pdf), with an editable Word copy next to it.
