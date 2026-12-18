@@ -44,7 +44,12 @@ async function update(r, status, btn) {
     // PATCH /api/requests/:id: server checks that the signed-in user owns the listing.
     await api(`/api/requests/${r.id}`, { method: 'PATCH', body: { status } });
     toast(`Request ${status}.`);
-    load();
+    await load();
+    // The list is redrawn, so the clicked button no longer exists. Put keyboard focus on the
+    // same request's next action (Mark completed after Accept), or on its title if none is left.
+    const card = document.getElementById(`request-${r.id}`);
+    const next = card && (card.querySelector('.btn-row button') || card.querySelector('h3 a'));
+    if (next) next.focus();
   } catch (err) {
     toast(err.message, 'error');
     btn.disabled = false;

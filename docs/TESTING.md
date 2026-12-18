@@ -2,7 +2,7 @@
 
 This document shows where to find each piece of planned evidence from our approved proposal. We collected the evidence in three ways:
 
-1. Automated API tests (`npm test`): 38 tests in 5 suites, run against a temporary SQLite file. The output is in [evidence/test-output.txt](evidence/test-output.txt).
+1. Automated API tests (`npm test`): 40 tests in 5 suites, run against a temporary SQLite file. The output is in [evidence/test-output.txt](evidence/test-output.txt).
 2. An API transcript (`npm run evidence`): a script that seeds a fresh database, starts the server, sends each request, records the request and response, queries the database, and restarts the server in a new process. The output is in [evidence/api-transcript.md](evidence/api-transcript.md).
 3. Browser screenshots of the interface for each journey, in [evidence/screenshots/](evidence/screenshots/).
 
@@ -54,13 +54,25 @@ Each test runs through the HTTP layer with `supertest`, so it covers routing, mi
 
 | Suite | Tests | What they check |
 |---|---|---|
-| Authentication | 4 | Duplicate email (case-insensitive) → 409; bad email and short password → 400 with field errors; wrong password → 401; the password hash is never returned; the cookie is `HttpOnly`; protected routes → 401 when signed out |
+| Authentication | 6 | Duplicate email (case-insensitive) → 409; bad email and short password → 400 with field errors; a password over 72 bytes → 400; a password that only shares the first 72 bytes of the real one → 401; wrong password → 401; the password hash is never returned; the cookie is `HttpOnly`; protected routes → 401 when signed out |
 | J2: Create a skill listing | 10 | Valid create → 201 with trimmed title, active status and the owner from the session; `owner_id` in the body is ignored; six invalid inputs (missing title, title of spaces, 81-char title, 1001-char description, unknown category, title sent as a number) each → 400 with the row count unchanged; malformed JSON → 400; only the owner can edit or delete (403 for others) |
 | J1: Browse and search | 8 | Lists active listings without signing in; search is case-insensitive; inactive listings are hidden; category filter; search and category combined; no match → empty list; `%` is matched literally; unknown category → 400 |
 | J3: Review and update | 15 | Send a request; duplicate open request → 409; own listing → 400; appears in owner's "received" and requester's "sent"; non-participant cannot view it (403); a different student cannot accept (403, DB unchanged); the requester cannot accept (403); signed out → 401; pending → completed → 409; invalid status → 400; owner accepts (DB updated, emails now shared, requester sees it); accepted → rejected → 409; owner completes; owner rejects another request; deleting a listing deletes its requests |
 | Persistence | 1 | Opens a second database connection and a second app instance on the same file (a simulated restart); the listing and the session cookie both still work |
 
-Result: 38 passed, 0 failed (see [evidence/test-output.txt](evidence/test-output.txt)).
+Result: 40 passed, 0 failed (see [evidence/test-output.txt](evidence/test-output.txt)).
+
+## Defect found and fixed: long passwords
+
+bcrypt only uses the first 72 bytes of a password. Registration used to accept up to 128 characters, so a student with a long password could sign in with any other password that started with the same 72 characters.
+
+The two tests for this were written first and run against the old code. Both failed: registering a 73-character password returned 201 instead of 400, and signing in with the real 72 characters plus extra text returned 200 instead of 401. That run is saved in [evidence/defect-before.txt](evidence/defect-before.txt) (38 passed, 2 failed).
+
+The fix checks the password length in bytes: registration refuses anything over 72 bytes, and login rejects it before calling bcrypt. The register form now allows 8 to 72 characters. After the fix both tests pass (40 passed, 0 failed).
+
+## Keyboard check
+
+On 18 Dec 2026 the three journeys were run in Chrome with only Tab, Shift+Tab, Enter and the arrow keys: search for "sql" in Programming (J1), sign in and publish a listing (J2), then accept a request and mark it completed (J3). Every step worked and the focus outline was visible on each link, button and field. One problem showed up: after Accept, the list is redrawn and focus fell back to the page, so the next Tab started from the wrong place. `public/js/requests.js` now moves focus to the same request's next button (Mark completed), or to its title when no action is left, and a second run confirmed it.
 
 ## Demo walkthrough
 
@@ -87,7 +99,7 @@ These steps show the three journeys in the browser, with DevTools open on the Ne
 
 ```bash
 npm install
-npm test                                   # 38 tests
+npm test                                   # 40 tests
 node --test --test-reporter=spec --test-reporter-destination=docs/evidence/test-output.txt test/api.test.js
 npm run evidence                           # rewrites docs/evidence/api-transcript.md
 ```

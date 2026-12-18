@@ -66,6 +66,22 @@ describe('Authentication', () => {
     assert.match(good.headers['set-cookie'][0], /HttpOnly/);
   });
 
+  test('rejects a password longer than 72 bytes instead of cutting it short', async () => {
+    const res = await request(app).post('/api/auth/register')
+      .send({ name: 'Long Pass', email: 'long1@test.edu', password: 'a'.repeat(72) + 'X' });
+    assert.equal(res.status, 400);
+    assert.ok(res.body.fields.password);
+  });
+
+  test('a password that only shares the first 72 bytes cannot sign in', async () => {
+    const reg = await request(app).post('/api/auth/register')
+      .send({ name: 'Edge Case', email: 'long2@test.edu', password: 'b'.repeat(72) });
+    assert.equal(reg.status, 201);
+    const res = await request(app).post('/api/auth/login')
+      .send({ email: 'long2@test.edu', password: 'b'.repeat(72) + 'not-my-password' });
+    assert.equal(res.status, 401);
+  });
+
   test('protected routes return 401 when signed out', async () => {
     const res = await request(app).post('/api/listings').send({ title: 'x' });
     assert.equal(res.status, 401);

@@ -1,7 +1,7 @@
 'use strict';
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { validateRegistration, collect, hasErrors } = require('../validation');
+const { validateRegistration, collect, hasErrors, PASSWORD_MAX_BYTES } = require('../validation');
 const { setSessionCookie, clearSessionCookie, requireAuth } = require('../auth');
 
 module.exports = function authRoutes(db, sessions, { secureCookies }) {
@@ -37,7 +37,10 @@ module.exports = function authRoutes(db, sessions, { secureCookies }) {
 
     const user = findByEmail.get(data.email.toLowerCase());
     // Same message for "no such user" and "wrong password" so emails can't be probed.
-    if (!user || !bcrypt.compareSync(data.password, user.password_hash)) {
+    // A password over 72 bytes can never be correct (registration refuses one), and
+    // bcrypt would only compare its first 72 bytes, so it is rejected before the check.
+    const tooLong = Buffer.byteLength(data.password, 'utf8') > PASSWORD_MAX_BYTES;
+    if (!user || tooLong || !bcrypt.compareSync(data.password, user.password_hash)) {
       return res.status(401).json({ error: 'Incorrect email or password.' });
     }
     const token = sessions.create(user.id);

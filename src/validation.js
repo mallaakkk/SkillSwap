@@ -21,6 +21,11 @@ const LIMITS = {
   q:            { min: 0,  max: 80 }    // search text on GET /api/listings
 };
 
+// bcrypt only uses the first 72 bytes of a password and ignores the rest, so a longer
+// password would be cut short without the student knowing. Accented or Arabic letters
+// take 2 bytes each in UTF-8, so the limit is checked in bytes, not characters.
+const PASSWORD_MAX_BYTES = 72;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -68,6 +73,9 @@ function validateRegistration(body) {
     password: { required: true, label: 'Password' }
   });
   if (!errors.email && !EMAIL_RE.test(data.email)) errors.email = 'Email is not valid.';
+  if (!errors.password && Buffer.byteLength(data.password, 'utf8') > PASSWORD_MAX_BYTES) {
+    errors.password = 'Password must be at most 72 characters (fewer if it uses non-English letters).';
+  }
   if (data.email) data.email = data.email.toLowerCase();
   return { data, errors };
 }
@@ -101,6 +109,6 @@ function hasErrors(errors) {
 }
 
 module.exports = {
-  CATEGORIES, LIMITS, checkString, collect,
+  CATEGORIES, LIMITS, PASSWORD_MAX_BYTES, checkString, collect,
   validateRegistration, validateListing, hasErrors
 };

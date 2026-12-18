@@ -48,7 +48,7 @@ Other commands:
 |---|---|
 | `npm run dev` | Starts the server and restarts it when a file changes |
 | `npm run seed -- --reset` | Deletes all data, then seeds the demo data again |
-| `npm test` | Runs the 38 automated API tests against a temporary database |
+| `npm test` | Runs the 40 automated API tests against a temporary database |
 | `npm run evidence` | Regenerates `docs/evidence/api-transcript.md` (requests, responses and database rows for J1–J3) |
 
 Environment variables (both optional): `PORT` (default `3000`) and `DB_FILE` (default `data/skillswap.db`). Set `NODE_ENV=production` when serving over HTTPS so the session cookie gets the `Secure` flag.
@@ -131,10 +131,11 @@ All request and response bodies are JSON. Errors look like `{"error": "...", "fi
 
 - Sessions are random 256-bit tokens stored in the `sessions` table, so a signed-in user stays signed in after a server restart. The cookie is `HttpOnly` and `SameSite=Lax`, and it expires after 7 days.
 - Login gives the same message for an unknown email and a wrong password.
+- Passwords are limited to 72 bytes, because bcrypt ignores everything after the 72nd byte. A longer password is refused at registration and never matches at login.
 - Every value in an SQL statement is passed as a bound parameter, which prevents SQL injection.
 - The front end builds the page with `textContent`, never `innerHTML`, so text written by users cannot inject HTML or scripts. The Content-Security-Policy header only allows scripts and styles from the site itself.
 - JSON bodies are capped at 20 kB, and malformed JSON returns 400 instead of crashing the request.
 
 ## Testing
 
-`npm test` runs 38 automated tests. [docs/TESTING.md](docs/TESTING.md) lists them and links the evidence for each journey: the test output, the API transcript and the screenshots.
+`npm test` runs 40 automated tests. [docs/TESTING.md](docs/TESTING.md) lists them and links the evidence for each journey: the test output, the API transcript and the screenshots.
